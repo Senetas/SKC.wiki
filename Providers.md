@@ -1,0 +1,26 @@
+# Providers  
+
+Providers are plug in services that provide encryption/decryption of the keys used for encrypting data.  
+Several providers are already provisioned.  
+
+
+## Amazon AWS Key Management Service (KMS)  
+
+Amazon KMS provides key management as a SaaS solution.  
+
+## Thales KeySecure (Classic & Nexgen)  
+
+Both Key Secure Classic and NextGen are both supported via the NAE-XML interface provided by both.
+
+## Thales SafeNet Luna HSM  
+
+The Thales SafeNet HSM is supported via the KSP encryption service provided by Microsoft.
+(Supported only under the Windows version of SKC)  
+ 
+## Senetas KeyVault  
+
+The Key Vault is a Senetas High Speed Encryptor (HSE) with additional API's to enable encryption/decryption and provision of quantum generated key material via the IDQ Quantis Quantum Random Number Generator.  
+
+## Senetas Key Orchestrator (SKC)  
+
+SKC can also be used as a remote provider
