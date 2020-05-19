@@ -15,6 +15,10 @@ Both Key Secure Classic and NextGen are both supported via the NAE-XML interface
 
 The Thales SafeNet HSM is supported via the KSP encryption service provided by Microsoft.
 (Supported only under the Windows version of SKC)  
+
+[Thales SafeNet Luna HSM Provider](https://github.com/Senetas/SKC/wiki/Configuring-a-Thales-SafeNet-Luna-HSM-Provider)
+
+
  
 ## Senetas KeyVault  
 
