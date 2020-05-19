@@ -1,5 +1,3 @@
-# Providers  
-
 Providers are plug in services that provide encryption/decryption of the keys used for encrypting data.  
 Several providers are already provisioned.  
 
