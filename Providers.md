@@ -7,6 +7,9 @@ Providers are plug in services that provide encryption/decryption of the keys us
 
 Amazon KMS provides key management as a SaaS solution.  
 
+[Amazon AWS KMS](https://github.com/Senetas/SKC/wiki/Configuring-an-AWS-KMS-provider)
+
+
 ## Thales KeySecure (Classic & Nexgen)  
 
 Both Key Secure Classic and NextGen are both supported via the NAE-XML interface provided by both.
