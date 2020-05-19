@@ -1,5 +1,6 @@
-Providers are plug in services that provide encryption/decryption of the keys used for encrypting data.  
-Several providers are already provisioned.  
+Providers are plug in services that provide encryption/decryption of the keys used for encrypting data. Several providers are already provisioned.  
+
+*Providers contain the master keys which are never made visible to either the Key Orchestrator or an end user*
 
 
 ## Amazon AWS Key Management Service (KMS)  
