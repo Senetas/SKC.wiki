@@ -44,27 +44,27 @@ Register the HSM certificate with the client
 
 
 ```
-c:\Program Files\SafeNet\LunaClient>vtl createcert -n 192.168.1.102
+c:\Program Files\SafeNet\LunaClient>vtl createcert -n 192.168.20.102
 vtl (64-bit) v10.2.0-111. Copyright (c) 2020 SafeNet. All rights reserved.
 
-Private Key created and written to: C:\Program Files\SafeNet\LunaClient\cert\client\192.168.1.102Key.pem
-Certificate created and written to: C:\Program Files\SafeNet\LunaClient\cert\client\192.168.1.102.pem
+Private Key created and written to: C:\Program Files\SafeNet\LunaClient\cert\client\192.168.20.102Key.pem
+Certificate created and written to: C:\Program Files\SafeNet\LunaClient\cert\client\192.168.20.102.pem
 ```  
 Create a client certificate  
 
 
 ```
-c:\Program Files\SafeNet\LunaClient>pscp cert\client\192.168.1.102.pem admin@192.168.20.101:
+c:\Program Files\SafeNet\LunaClient>pscp cert\client\192.168.20.102.pem admin@192.168.20.101:
 admin@192.168.20.101's password:
 
-192.168.1.102.pem         | 1 kB |   1.1 kB/s | ETA: 00:00:00 | 100%
+192.168.20.102.pem         | 1 kB |   1.1 kB/s | ETA: 00:00:00 | 100%
 
 ```  
 Copy the client certificate to the HSM  
 
 
 ```
-[hsm-shared-dc3-01] lunash:>client register -client 192.168.1.102 -ip 192.168.1.102
+[hsm-shared-dc3-01] lunash:>client register -client 192.168.20.102 -ip 192.168.20.102
 
 
 'client register' successful.
@@ -91,7 +91,7 @@ Restart the NTLS service
 
 
 ```
-[hsm-shared-dc3-01] lunash:>client assignPartition -client 192.168.1.102 -partition suredrop
+[hsm-shared-dc3-01] lunash:>client assignPartition -client 192.168.20.102 -partition suredrop
 
 
 'client assignPartition' successful.
@@ -102,11 +102,11 @@ Command Result : 0 (Success)
 Assign a partition to the client on the HSM  
 
 ```
-[hsm-shared-dc3-01] lunash:>client show -client 192.168.1.102
+[hsm-shared-dc3-01] lunash:>client show -client 192.168.20.102
 
 
-ClientID:     192.168.1.102
-IPAddress:    192.168.1.102
+ClientID:     192.168.20.102
+IPAddress:    192.168.20.102
 HTL Required: no
 OTT Expiry:   n/a
 Partitions:   "suredrop"
@@ -117,6 +117,19 @@ Command Result : 0 (Success)
 Confirm that the client is registered correctly  
 
 
+```
+c:\Program Files\SafeNet\LunaClient>vtl verify
+vtl (64-bit) v10.2.0-111. Copyright (c) 2020 SafeNet. All rights reserved.
+
+
+The following Luna SA Slots/Partitions were found:
+
+Slot    Serial #                Label
+====    ================        =====
+   0           482052008        suredrop
+```  
+Verify the slot on the client  
+
 
 ```
 c:\Program Files\SafeNet\LunaClient\CSP>register /library
@@ -125,9 +138,45 @@ register (64-bit) v10.2.0-111. Copyright (c) 2020 SafeNet. All rights reserved.
 Success registering SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Luna enhanced RSA and AES provider for Microsoft Windows.
 Success registering SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Luna Cryptographic Services for Microsoft Windows.
 Success registering SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Luna SChannel Cryptographic Services for Microsoft Windows.
-```
+```  
+Register the CSP provider on the client  
 
-Register the CSP provider with Windows  
+```
+c:\Program Files\SafeNet\LunaClient\CSP>register
+register (64-bit) v10.2.0-111. Copyright (c) 2020 SafeNet. All rights reserved.
+
+
+ ***************************************************************************
+ *                                                                         *
+ *       Safenet LunaCSP, Partition Registration                           *
+ *                                                                         *
+ *       Protect the HSM's challenge for the selected partitions.          *
+ *                                                                         *
+ *       NOTE:                                                             *
+ *            This is a WEAK protection of the challenge.                  *
+ *            After you have configured all applications that will use     *
+ *            the LunaCSP and ran them once, you MUST run:                *
+ *                register /partition /strongprotect                       *
+ *            to strongly protect the registered challenges.               *
+ *                                                                         *
+ ***************************************************************************
+
+This is a destructive procedure and will overwrite any previous registrations.
+
+Do you wish to continue?: [y/n]y
+Do you want to register the partition named 'suredrop'?[y/n]: y
+Enter challenge for partition 'suredrop' :*************
+
+
+Success registering the ENCRYPTED challenge for partition 'suredrop:0'.
+Only the LunaCSP will be able to use this data.
+
+Registered 1 partition(s) for use by the LunaCSP.
+```  
+Register the partition with CSP  
+
+
+
 
 
 
