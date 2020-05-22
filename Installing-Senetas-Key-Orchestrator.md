@@ -26,5 +26,4 @@ Install Location
   +-- cert
      |
      +-- xip.pfx
-    --xip.pfx
 ```
