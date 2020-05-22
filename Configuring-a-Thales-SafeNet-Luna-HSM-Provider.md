@@ -6,6 +6,7 @@ Install the Safenet Luna SA client
 
 ### This example assumes that there is already a partition already created called `suredrop` on this HSM
 
+*Make sure that the HSM and the Windows Client can ping each other and there are no firewalls in-between*  
 
 ```
 c:\Program Files\SafeNet\LunaClient>pscp admin@192.168.20.101:server.pem .
