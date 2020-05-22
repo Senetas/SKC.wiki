@@ -159,23 +159,31 @@ Only the LunaCSP will be able to use this data.
 Registered 1 partition(s) for use by the LunaCSP.
 ```  
 Register the partition with CSP  
+(You will need to enter the PED pin)
 
 
 ![image](https://user-images.githubusercontent.com/457335/81996800-580ea300-9691-11ea-9dcf-63175ce6a8ef.png)  
 Find the KspConfig utility and run it
 
-![image](https://user-images.githubusercontent.com/457335/81996875-96a45d80-9691-11ea-8ff9-ba4d05106a74.png)  
-Register the SafeNetKSP.dll which is located in:
+![image](https://user-images.githubusercontent.com/457335/82625491-99bac300-9c28-11ea-861c-7bf929b4d603.png)
 
 ```
-c:\windows\system32\SafeNetKSP.dll
+c:\Program Files\SafeNet\LunaClient\cryptoki.dll
 ```  
 
-![image](https://user-images.githubusercontent.com/457335/81996988-e08d4380-9691-11ea-8536-9f431de46360.png)
+![image](https://user-images.githubusercontent.com/457335/82625564-da1a4100-9c28-11ea-88c3-e8d604b36ad9.png)
 
-![image](https://user-images.githubusercontent.com/457335/81997063-0dd9f180-9692-11ea-9ceb-1f341e2a1cf3.png)  
+![image](https://user-images.githubusercontent.com/457335/82625654-10f05700-9c29-11ea-9868-b651706042ca.png)  
+Click on `Register HSM Slots` and enter the slot password. Then click on `Register Slot`  
+(You will need to enter the PED pin)
 
-![image](https://user-images.githubusercontent.com/457335/82270092-fe6ee700-99b6-11ea-9b02-fc92cc0a2354.png)  
+![image](https://user-images.githubusercontent.com/457335/82626147-624d1600-9c2a-11ea-93b5-6f65d55851fa.png) 
+Do the same for the `SYSTEM` account under the `NT AUTHORITY` domain.  
+
+  
+
+
+
 
 
 
