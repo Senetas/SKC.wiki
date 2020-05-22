@@ -8,6 +8,7 @@ SKC is written in dotnetcore version 3.1 and supports the following platforms:
 1. Windows
 2. MacOS
 3. Unix
+4. Unix (Rasberry Pi)
 
 # Providers  
 
