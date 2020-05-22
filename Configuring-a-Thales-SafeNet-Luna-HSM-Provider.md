@@ -21,4 +21,83 @@ c:\windows\system32\SafeNetKSP.dll
 ![image](https://user-images.githubusercontent.com/457335/82270092-fe6ee700-99b6-11ea-9b02-fc92cc0a2354.png)  
 
 
+```
+c:\Program Files\SafeNet\LunaClient>pscp admin@192.168.20.101:server.pem .
+admin@192.168.20.101's password:
+
+server.pem                | 1 kB |   1.1 kB/s | ETA: 00:00:00 | 100%
+```
+
+```
+c:\Program Files\SafeNet\LunaClient>vtl addServer -n 192.168.20.101 -c server.pem
+vtl (64-bit) v10.2.0-111. Copyright (c) 2020 SafeNet. All rights reserved.
+
+
+New server 192.168.20.101 successfully added to server list.
+
+```
+
+```
+c:\Program Files\SafeNet\LunaClient>vtl createcert -n 192.168.1.102
+vtl (64-bit) v10.2.0-111. Copyright (c) 2020 SafeNet. All rights reserved.
+
+Private Key created and written to: C:\Program Files\SafeNet\LunaClient\cert\client\192.168.1.102Key.pem
+Certificate created and written to: C:\Program Files\SafeNet\LunaClient\cert\client\192.168.1.102.pem
+```
+
+```
+c:\Program Files\SafeNet\LunaClient>pscp cert\client\192.168.1.102.pem admin@192.168.20.101:
+admin@192.168.20.101's password:
+
+192.168.1.102.pem         | 1 kB |   1.1 kB/s | ETA: 00:00:00 | 100%
+
+```
+
+```
+[hsm-shared-dc3-01] lunash:>client register -client 192.168.1.102 -ip 192.168.1.102
+
+
+'client register' successful.
+
+
+Command Result : 0 (Success)
+```
+
+```
+[hsm-shared-dc3-01] lunash:>service restart ntls
+
+Checking for connected clients before stopping NTLS service:
+
+There are no connected clients.  Proceeding...
+Stopping ntls:OK
+Starting ntls:OK
+
+Command Result : 0 (Success)
+
+```
+
+```
+[hsm-shared-dc3-01] lunash:>client assignPartition -client 192.168.1.102 -partition suredrop
+
+
+'client assignPartition' successful.
+
+
+Command Result : 0 (Success)
+```
+
+
+
+```
+c:\Program Files\SafeNet\LunaClient\CSP>register /library
+register (64-bit) v10.2.0-111. Copyright (c) 2020 SafeNet. All rights reserved.
+
+Success registering SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Luna enhanced RSA and AES provider for Microsoft Windows.
+Success registering SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Luna Cryptographic Services for Microsoft Windows.
+Success registering SOFTWARE\Microsoft\Cryptography\Defaults\Provider\Luna SChannel Cryptographic Services for Microsoft Windows.
+```
+
+Register the CSP provider with Windows  
+
+
 
