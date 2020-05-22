@@ -18,6 +18,7 @@ Unzip the zip file into any folder.
 
 The structure should look like this:
 
+```
 Install Location
   |
   +-- skc (skc.exe on windows)
@@ -26,3 +27,4 @@ Install Location
      |
      +-- xip.pfx
     --xip.pfx
+```
