@@ -39,5 +39,3 @@ Install Location
      |
      +-- xip.pfx
 ```
-
-# Window
