@@ -1,8 +1,11 @@
+# Install the Windows Client  
+
 Before using the Thales Luna HSM with Senetas Key Orchestrator, the Thales Luna SA client must be installed and configured.
 
 ![image](https://user-images.githubusercontent.com/457335/82269989-afc14d00-99b6-11ea-8be8-3d11ffc5dca7.png)  
 Install the Safenet Luna SA client  
 
+# Configure the Connection between the HSM and the Windows Server  
 
 ### This example assumes that there is already a partition already created called `suredrop` on this HSM
 
@@ -161,6 +164,7 @@ Registered 1 partition(s) for use by the LunaCSP.
 Register the partition with CSP  
 (You will need to enter the PED pin)
 
+# Configure the Windows KSP Provider  
 
 ![image](https://user-images.githubusercontent.com/457335/81996800-580ea300-9691-11ea-9dcf-63175ce6a8ef.png)  
 Find the KspConfig utility and run it
@@ -180,7 +184,7 @@ Click on `Register HSM Slots` and enter the slot password. Then click on `Regist
 ![image](https://user-images.githubusercontent.com/457335/82626147-624d1600-9c2a-11ea-93b5-6f65d55851fa.png) 
 Do the same for the `SYSTEM` account under the `NT AUTHORITY` domain.  
 
-Configure the HSM Provider in SKC.
+# Configure the HSM Provider in SKC 
 
 In SKC goto Manage -> Providers > Add
 
