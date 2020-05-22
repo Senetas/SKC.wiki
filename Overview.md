@@ -45,7 +45,7 @@ Currently SKC supports the following providers:
 1. Amazon KMS
 2. Senetas Key Vault (with support of IDQ Quantis Quantum Random Number Generator) 
 3. Thales SafeNet Luna HSM
-4. Thales KeySecure (Classic)
+4. Thales KeySecure (Classic & Nextgen)
 5. SKC also support itself as a provider.
 
 
