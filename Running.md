@@ -23,6 +23,7 @@ Under Unix skc will need to be added as a daemon or added to the crontab as:
 Under windows we have automatically added the capability to run skc as a service.
 
 To install the service:
+(As administrator)
 
 ```
 skc install -s public
