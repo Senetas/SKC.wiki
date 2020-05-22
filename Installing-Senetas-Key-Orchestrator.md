@@ -39,3 +39,18 @@ Install Location
      |
      +-- xip.pfx
 ```
+
+# Database Location
+
+On Windows the database is located:
+
+```
+C:\ProgramData\Senetas
+```
+
+On Linux it is located in the subdirectry of the current working folder called data:
+
+```
+./data
+```
+
