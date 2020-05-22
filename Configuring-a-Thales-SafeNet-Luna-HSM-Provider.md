@@ -20,6 +20,8 @@ c:\windows\system32\SafeNetKSP.dll
 
 ![image](https://user-images.githubusercontent.com/457335/82270092-fe6ee700-99b6-11ea-9b02-fc92cc0a2354.png)  
 
+### This example assumes that there is already a partition already created called suredrop on this HSM*
+
 
 ```
 c:\Program Files\SafeNet\LunaClient>pscp admin@192.168.20.101:server.pem .
