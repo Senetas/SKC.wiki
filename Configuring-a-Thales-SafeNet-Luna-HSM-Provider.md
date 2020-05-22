@@ -28,7 +28,9 @@ c:\Program Files\SafeNet\LunaClient>pscp admin@192.168.20.101:server.pem .
 admin@192.168.20.101's password:
 
 server.pem                | 1 kB |   1.1 kB/s | ETA: 00:00:00 | 100%
-```
+```  
+Copy the HSM certificate to the client
+
 
 ```
 c:\Program Files\SafeNet\LunaClient>vtl addServer -n 192.168.20.101 -c server.pem
@@ -37,7 +39,9 @@ vtl (64-bit) v10.2.0-111. Copyright (c) 2020 SafeNet. All rights reserved.
 
 New server 192.168.20.101 successfully added to server list.
 
-```
+```  
+Register the HSM certificate with the client  
+
 
 ```
 c:\Program Files\SafeNet\LunaClient>vtl createcert -n 192.168.1.102
@@ -45,7 +49,9 @@ vtl (64-bit) v10.2.0-111. Copyright (c) 2020 SafeNet. All rights reserved.
 
 Private Key created and written to: C:\Program Files\SafeNet\LunaClient\cert\client\192.168.1.102Key.pem
 Certificate created and written to: C:\Program Files\SafeNet\LunaClient\cert\client\192.168.1.102.pem
-```
+```  
+Create a client certificate  
+
 
 ```
 c:\Program Files\SafeNet\LunaClient>pscp cert\client\192.168.1.102.pem admin@192.168.20.101:
@@ -53,7 +59,9 @@ admin@192.168.20.101's password:
 
 192.168.1.102.pem         | 1 kB |   1.1 kB/s | ETA: 00:00:00 | 100%
 
-```
+```  
+Copy the client certificate to the HSM  
+
 
 ```
 [hsm-shared-dc3-01] lunash:>client register -client 192.168.1.102 -ip 192.168.1.102
@@ -63,7 +71,9 @@ admin@192.168.20.101's password:
 
 
 Command Result : 0 (Success)
-```
+```  
+Register the client certificate on the HSM  
+
 
 ```
 [hsm-shared-dc3-01] lunash:>service restart ntls
@@ -76,7 +86,9 @@ Starting ntls:OK
 
 Command Result : 0 (Success)
 
-```
+```  
+Restart the NTLS service  
+
 
 ```
 [hsm-shared-dc3-01] lunash:>client assignPartition -client 192.168.1.102 -partition suredrop
@@ -86,7 +98,23 @@ Command Result : 0 (Success)
 
 
 Command Result : 0 (Success)
+```  
+Assign a partition to the client on the HSM  
+
 ```
+[hsm-shared-dc3-01] lunash:>client show -client 192.168.1.102
+
+
+ClientID:     192.168.1.102
+IPAddress:    192.168.1.102
+HTL Required: no
+OTT Expiry:   n/a
+Partitions:   "suredrop"
+
+
+Command Result : 0 (Success)
+```  
+Confirm that the client is registered correctly  
 
 
 
