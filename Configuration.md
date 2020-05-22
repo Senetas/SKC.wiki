@@ -8,7 +8,7 @@ As an example we will show how to configure SKC using an Amazon KMS provider.
 
 First follow these instructions for creating an AWS KMS key.
 
-[https://github.com/Senetas/SureDrop/wiki/%5BSKC%5D-Configuring-an-AWS-KMS-provider](https://github.com/Senetas/SureDrop/wiki/%5BSKC%5D-Configuring-an-AWS-KMS-provider)  
+[Configuring an AWS KMS provider](https://github.com/Senetas/SureDrop/wiki/%5BSKC%5D-Configuring-an-AWS-KMS-provider)  
 
 You will need to remember the following pieces of information:
 
