@@ -13,6 +13,7 @@ Senetas Key Orchestrator (SKC) should be used in the following situations:
 5. Where KMS performance is an issue
 6. Where SureDrop needs to connect to KMS's from different vendors at the same time.
 7. When a high performance, stateless encryption/decryption solution is required.
+8. When SureDrop needs to connect to a Luna HSM
 
 # OS Support
 
