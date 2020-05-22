@@ -180,7 +180,31 @@ Click on `Register HSM Slots` and enter the slot password. Then click on `Regist
 ![image](https://user-images.githubusercontent.com/457335/82626147-624d1600-9c2a-11ea-93b5-6f65d55851fa.png) 
 Do the same for the `SYSTEM` account under the `NT AUTHORITY` domain.  
 
-  
+Configure the HSM Provider in SKC.
+
+In SKC goto Manage -> Providers > Add
+
+![image](https://user-images.githubusercontent.com/457335/82627499-e05eec00-9c2d-11ea-95c8-ab001a63657d.png) 
+Select `5. Add SafeNet Luna HSM`  
+
+![image](https://user-images.githubusercontent.com/457335/82627559-ff5d7e00-9c2d-11ea-9361-383fdcae3475.png)  
+Select Yes to this prompt if you have followed the instructions above  
+
+![image](https://user-images.githubusercontent.com/457335/82627659-3c297500-9c2e-11ea-9767-509ecded70f5.png)  
+Enter a name and a description and priority
+
+![image](https://user-images.githubusercontent.com/457335/82627705-55cabc80-9c2e-11ea-8f12-43b44c974bc9.png)  
+Enter the name of the key that will be automatically created in the HSM in the registered domain slot.  
+
+![image](https://user-images.githubusercontent.com/457335/82627775-7bf05c80-9c2e-11ea-869f-3023c4f3855e.png)  
+Confirm the creation of this provider.  
+
+*** Important ***
+Encrypt at least one item using the `Crypto` -> `Encrypt` function.  
+*You will need to enter the PED pin the very first time an encrypt operation is run*
+
+
+
 
 
 
