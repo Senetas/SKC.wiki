@@ -207,9 +207,9 @@ Confirm the creation of this provider.
 Encrypt at least one item using the `Crypto` -> `Encrypt` function.  
 *You will need to enter the PED pin the very first time an encrypt operation is run*
 
-```
-Please note: You will need to re-enter the PED Pin if the SKC is upgraded to a new version
-```
+
+### Please note: You will need to re-enter the PED Pin if the SKC is upgraded to a new version
+
 
 
 
