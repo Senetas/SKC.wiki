@@ -14,7 +14,8 @@ To view the Swagger documentation browse to the following location:
 
 ```
 http://localhost/swagger/v1
-```
+```  
+(or the local installed IP address)
 
 The documentation at this point is brief however all API endpoints are shown.
 
@@ -33,10 +34,77 @@ For example, if SKC was installed and was accessible at 1.1.1.1, you would be ab
 https://1-1-1-1.xip.suredrop.com.au
 ```
 
-For more information on how xip works please refer to:
+For more information on how xip works please refer to:  
 
-[XIP Readme](xip.io)  
+[XIP Readme](xip.io)   
 [NIP Readme](nip.io)  
+
+# Unsealing
+Every time the SKC service is restarted the database is required to be unsealed before the service is available. 
+
+There are two ways to unseal the SKC service:  
+
+1. Run the skc executable with no parameters in interactive mode and select the unseal option in the menu.  
+
+2. Make any API call to the REST API using the `admin` credentials.  
+
+# Authorization
+All authorization is done using HTTP basic authentication. Please pass the basic auth credentials with every API call.
+
+# API Call Format
+All REST API calls are done in JSON format with the exception of the following:  
+
+```
+POST:/api/encrypt  
+```  
+
+Encrypt will take the following formats:
+
+### application/json  
+`Content-Type: application/json`
+`Content-Type: application/json;charset=utf-8`  
+
+The POST body must contain data in the following json format  
+
+```
+{
+  "plaintext":"[base64 encoded plaintext data]"
+}
+```
+
+or
+
+```
+{
+  "plaintext":"[plaintext data]"
+}
+```
+
+### text/plain  
+`Content-Type: text/plain`
+`Content-Type: text/plain;charset=utf-8`  
+
+```
+[plaintext data]
+```
+
+### application/base64  
+`Content-Type: application/base64`
+`Content-Type: application/base64;charset=utf-8`  
+
+```
+[base64 plaintext data]
+```  
+
+### application/octet-stream  
+`Content-Type: application/octet-stream`
+
+```
+[binary data]
+```  
+
+
+
 
 
  
