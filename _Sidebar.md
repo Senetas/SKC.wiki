@@ -4,5 +4,5 @@
 [Installing](https://github.com/Senetas/SKC/wiki/Installing-Senetas-Key-Orchestrator)  
 [Running](https://github.com/Senetas/SKC/wiki/Running)  
 [Configuration](https://github.com/Senetas/SKC/wiki/Configuration)  
-[Providers](https://github.com/Senetas/SKC/wiki/Providers)
+[Providers](https://github.com/Senetas/SKC/wiki/Providers)  
 [Using](https://github.com/Senetas/SKC/wiki/Using)
