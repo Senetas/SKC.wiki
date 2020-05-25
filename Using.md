@@ -4,7 +4,7 @@ The Senetas Key Orchestrator (SKC) is a REST API configured with a Swagger docum
 
 SKC currently uses basic authorization but has a roadmap to include Microsoft Active Directory and RADIUS authorization.  
 
-SKC is designed to allow the two commands `encrypt` and `decrypt` to be accessible to standard developers for any data in a way that makes sense, is secure, is straight forward and doesn't mean you need a degree in encryption.
+SKC is designed to allow the two commands `encrypt` and `decrypt` to be accessible to standard developers for any data in a way that makes sense, is secure, is straight forward and doesn't mean you need a degree in encryption whilst still supporting enterprise HSM's such as SafeNet Luna HSM's, Thales KeySecure and key providers such as AWS KMS.
 
 SKC supports industry standard encryption providers such as 
 
