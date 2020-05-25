@@ -5,3 +5,4 @@
 [Running](https://github.com/Senetas/SKC/wiki/Running)  
 [Configuration](https://github.com/Senetas/SKC/wiki/Configuration)  
 [Providers](https://github.com/Senetas/SKC/wiki/Providers)
+[Using](https://github.com/Senetas/SKC/wiki/Using)
