@@ -54,6 +54,8 @@ All authorization is done using HTTP basic authentication. Please pass the basic
 # API Call Format
 All REST API calls are done in JSON format with the exception of the following:  
 
+## Encrypt  
+
 ```
 POST:/api/encrypt  
 ```  
@@ -79,6 +81,84 @@ or
   "plaintext":"[plaintext data]"
 }
 ```
+
+### text/plain  
+`Content-Type: text/plain`
+`Content-Type: text/plain;charset=utf-8`  
+
+```
+[plaintext data]
+```
+
+### application/base64  
+`Content-Type: application/base64`
+`Content-Type: application/base64;charset=utf-8`  
+
+```
+[base64 plaintext data]
+```  
+
+### application/octet-stream  
+`Content-Type: application/octet-stream`
+
+```
+[binary data]
+```  
+
+### Return Data
+
+Encrypt returns data in the following format:
+
+```
+{
+  "ciphertext":"[base64 encoded ciphertext]"
+  "status":"[ok]|[error]"
+}
+```  
+
+## Decrypt
+
+```
+POST:/api/decrypt  
+```  
+
+Decrypt will take the following formats:
+
+The POST body must contain the return data from the encrypt unmodified either as:  
+
+```
+{
+  "ciphertext":"[base64 encoded ciphertext]"
+  "status":"ok"
+}
+``` 
+
+or
+
+```
+[base64 encoded ciphertext]
+```  
+
+## Return Format
+
+
+### application/json  
+`Content-Type: application/json`
+`Content-Type: application/json;charset=utf-8`  
+
+The data will be returned in the following format:  
+
+```
+{
+  "plaintext":"[base64 encoded plaintext data]",
+  "status":"ok|error"
+  "provider":"[provider id]"
+}
+```
+
+Where [provider id] is the id of the provider that supplied the KEK.
+
+
 
 ### text/plain  
 `Content-Type: text/plain`
