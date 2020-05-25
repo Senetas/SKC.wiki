@@ -34,10 +34,6 @@ The structure should look like this:
 Install Location
   |
   +-- skc (skc.exe on windows)
-  |
-  +-- cert
-     |
-     +-- xip.pfx
 ```
 
 # Database Location
