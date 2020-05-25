@@ -1,4 +1,4 @@
-# What Is SKC  
+# Features 
 
 The Senetas Key Orchestrator (SKC) is a REST API configured with a Swagger documentation server and xip (see below).
 
