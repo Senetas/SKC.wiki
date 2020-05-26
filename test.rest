@@ -1,0 +1,4 @@
+..  important::
+    This documentation is a work in progress. Maintaining good quality documentation is a priority for SureDrop. 
+    If you find missing or inaccurate content, or if you'd like to extend the wiki with a topic or tutorial, 
+    or have questions please let us know via the issue tracker.
